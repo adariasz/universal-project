@@ -1,0 +1,27 @@
+{% extends "ecommerce/base.html" %}
+{% load static %}
+
+{% block title %}
+  {{ product.name }}
+{% endblock %}
+
+{% block content %}
+  <div class="service-detail">
+    <img src="{% if service.image %}{{ service.image.url }}{% else %}
+    {% static "img/no_image.png" %}{% endif %}">
+    <h1>{{ service.name }}</h1>
+    <h2>
+      <a href="{{ service.category.get_absolute_url }}">
+        {{ service.category }}
+      </a>
+    </h2>
+    <p class="price">${{ service.price }}</p>
+    <form action="{% url  "cart:cart_add" service.id %}" method="post">
+      {{ cart_product_form }}
+      {% csrf_token %}
+
+      <input type="submit" value="Add to cart">
+    </form>
+    {{ product.description|linebreaks }}
+  </div>
+{% endblock %}

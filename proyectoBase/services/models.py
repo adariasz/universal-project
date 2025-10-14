@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 
 # ================ Category ================
 class Category(models.Model):
@@ -6,6 +7,9 @@ class Category(models.Model):
     slug = models.SlugField(max_length=100, unique=True)
     description = models.TextField(blank=True, null=True)
     image = models.ImageField(upload_to='categorias/', blank=True, null=True)
+
+    def get_absolute_url(self):
+        return reverse('services:service_list_by_category', args=[self.slug])
 
     def __str__(self):
         return self.name

@@ -4,6 +4,7 @@ from . import views
 app_name = 'services'
 
 urlpatterns = [
-    path('', views.ServiceListView.as_view(), name='service_list'),
-    path('<slug:slug>/', views.ServiceDetailView.as_view(), name='service_detail'),
+    path('', views.services_list, name='services_list'),
+    path('<slug:category_slug>/', views.services_list, name='service_list_by_category'),
+    path('<slug:slug>/', views.service_detail, name='service_detail'),
 ]

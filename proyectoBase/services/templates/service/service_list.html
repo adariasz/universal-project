@@ -1,0 +1,33 @@
+{% extends "ecommerce/base.html" %}
+{% load static %}
+{% block title %}Services{% endblock %}
+
+{% block content %}
+  <div id="sidebar">
+    <h3>Categories</h3>
+    <ul>
+      <li {% if not category %}class="selected"{% endif %}>
+        <a href="{% url "ecommerce:product_list" %}">All</a>
+      </li>
+      {% for c in categories %}
+        <li {% if category.slug == c.slug %}class="selected"
+        {% endif %}>
+          <a href="{{ c.get_absolute_url }}">{{ c.name }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div id="main" class="product-list">
+    <h1>{% if category %}{{ category.name }}{% else %}Services {% endif %}</h1>
+    {% for service in services %}
+      <div class="item">
+        <a href="{{ service.get_absolute_url }}">
+          <img src="{% if service.image %}{{ service.image.url }}{% else %}{% static "img/no_image.png" %}{% endif %}">
+        </a>
+        <a href="{{ service.get_absolute_url }}">{{ service.name }}</a>
+        <br>
+        ${{ service.price }}
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}

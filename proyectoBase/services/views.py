@@ -2,7 +2,7 @@ from django.shortcuts import render,  get_object_or_404
 from .models import Service, Category, Subcategory
 from cart.forms import CartAddProductForm
 
-def service_list(request, category_slug=None):
+def services_list(request, category_slug=None):
     """
     Displays the list of services
     """
@@ -13,7 +13,7 @@ def service_list(request, category_slug=None):
     if category_slug:
         category = get_object_or_404(Category, slug=category_slug)
         services = services.filter(category=category)
-    return render(request, 'services/service/service_list.html', {'category': category,
+    return render(request, 'service/service_list.html', {'category': category,
                                                            'categories': categories,
                                                            'subcategories': subcategories,
                                                            'services': services})
@@ -26,5 +26,5 @@ def service_detail(request, id, service_slug):
                                 slug=service_slug,
                                 active=True)
     cart_product_form = CartAddProductForm()
-    return render(request, 'services/service/service_detail.html', {'service': service,
+    return render(request, 'service/service_detail.html', {'service': service,
                                                                    'cart_product_form': cart_product_form})
