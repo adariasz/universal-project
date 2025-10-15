@@ -31,7 +31,7 @@ class Subcategory(models.Model):
     def __str__(self):
         return self.name
 
-# ================ Product ================
+# ================ Service ================
 class Service(models.Model):
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=100, unique=True)
@@ -41,8 +41,15 @@ class Service(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
     active = models.BooleanField(default=True)
 
+    def get_absolute_url(self):
+        return reverse('services:service_detail', args=[self.id, self.slug])
+
     def __str__(self):
         return self.name
+    
+    class Meta:
+        verbose_name_plural = 'Services'
+        ordering = ['name']
 
 # =============== Service Images ===============
 class ServiceImage(models.Model):

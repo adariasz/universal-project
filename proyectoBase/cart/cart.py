@@ -1,6 +1,7 @@
 from decimal import Decimal
 from django.conf import settings
 from ecommerce.models import Product
+from services.models import Service
 
 class Cart:
     def __init__(self, request):
@@ -14,6 +15,7 @@ class Cart:
             cart = self.session[settings.CART_SESSION_ID] = {}
         self.cart = cart
     
+    # Add product or service to the cart
     def add(self, product, quantity=1, override_quantity=False):
         """
         Add a product to the cart or update its quantity.
@@ -27,6 +29,7 @@ class Cart:
         else:
             self.cart[product_id]['quantity'] += quantity
         self.save()
+        
     def save(self):
         # mark the session as "modified" to make sure it gets saved
         self.session.modified = True
